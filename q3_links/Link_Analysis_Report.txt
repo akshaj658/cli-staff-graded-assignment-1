@@ -1,0 +1,40 @@
+=== FILE SYSTEM AND LINK ANALYSIS REPORT ===
+
+1. INODE NUMBERS
+   Command: ls -li
+   Original file:     inode 77935 (original_file.txt)
+   Hard link:         inode 77935 (hard_link.txt)    ← SAME inode
+   Symbolic link:     inode 77936 (sym_link.txt)     ← DIFFERENT inode
+
+   Explanation: Hard links share the same inode number because they point to the 
+   same data blocks on disk. Symlinks have their own inode storing the path.
+
+2. HARD LINK vs SYMBOLIC LINK COMPARISON
+   
+   | Property | Hard Link | Symbolic Link |
+   |----------|-----------|---------------|
+   | Inode | Same as original | Different from original |
+   | Link count | Increments | Does not increment |
+   | Cross filesystem | No | Yes |
+   | Works after original deleted | YES | NO (broken) |
+   | Points to | Inode (data blocks) | Path (filename) |
+
+3. EFFECT OF DELETING ORIGINAL FILE
+   After removing original_file.txt:
+   - Hard link (hard_link.txt): Content STILL accessible ✓
+   - Symbolic link (sym_link.txt): BROKEN - "No such file or directory" ✗
+   
+   Explanation: The hard link directly references the inode/data blocks. Even when 
+   the original name is removed, the data persists as long as at least one hard link 
+   exists. Symlinks store the path, so they break when the target is deleted.
+
+4. METADATA FROM STAT
+   Hard link: Size=52 bytes, Inode=77935, Links=1 (after original deleted)
+   Symlink: Size=17 bytes (the path length), Inode=77936, Type=symbolic link
+
+5. CONCLUSIONS
+   - Hard links are references to the same physical data (inode)
+   - Deleting a file only removes a directory entry; data stays until all hard links gone
+   - Symlinks are shortcuts that can break if the target is moved/deleted
+   - Use hard links for data durability, symlinks for convenience/aliasing
+   - Link count in ls -l shows how many hard links point to an inode

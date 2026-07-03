@@ -1,0 +1,44 @@
+=== LINUX ENVIRONMENT VERIFICATION REPORT ===
+Date: June 23, 2026
+System: Ubuntu 24.04 (Azure VPS)
+
+1. USERNAME AND GROUPS
+   Command: whoami
+   Output: foaly
+   Explanation: The 'whoami' command displays the currently logged-in username.
+   
+   Command: id
+   Output: uid=1000(foaly) gid=1000(foaly) groups=1000(foaly),4(adm),20(dialout),...
+   Explanation: The 'id' command shows user ID (1000), primary group (foaly), and 
+   supplementary groups including adm (administrative) and sudo (superuser privileges).
+
+   Command: groups
+   Output: foaly adm dialout cdrom floppy sudo audio dip video plugdev netdev lxd
+   Explanation: The 'groups' command lists all groups the user belongs to.
+
+2. CURRENT SHELL
+   Command: echo $SHELL
+   Output: /bin/bash
+   Explanation: The $SHELL environment variable points to the bash shell, the default
+   command interpreter on most Linux distributions.
+
+3. CURRENT WORKING DIRECTORY
+   Command: pwd
+   Output: /home/foaly
+   Explanation: 'pwd' prints the working directory. The home directory is the default
+   location when a user logs in.
+
+4. FILES IN WORKSPACE
+   Command: ls -la
+   Explanation: 'ls -la' lists all files including hidden ones with detailed information.
+   Output shows 12 directory entries with permissions, ownership, sizes, and timestamps.
+
+5. NETWORK CONNECTIVITY
+   Command: ping -c 3 8.8.8.8
+   Output: 3 packets transmitted, 3 received, 0% packet loss, avg 3.84ms
+   Explanation: 'ping' sends ICMP echo requests to test network connectivity.
+   All 3 packets received confirms active internet connection with Google DNS.
+
+   Command: ip addr show
+   Explanation: Displays network interface configuration. Shows loopback (127.0.0.1),
+   ethernet (10.1.1.4), and Tailscale VPN (100.96.119.0) interfaces.

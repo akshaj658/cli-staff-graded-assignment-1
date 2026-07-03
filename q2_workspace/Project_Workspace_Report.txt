@@ -1,0 +1,44 @@
+=== SECURE PROJECT WORKSPACE SETUP REPORT ===
+
+1. DIRECTORY STRUCTURE CREATED
+   Command: mkdir -p /tmp/project_workspace/{docs,src,config,logs}
+   Explanation: Creates a nested directory structure for project files. The -p flag
+   creates parent directories if they don't exist.
+   
+   Structure:
+   /tmp/project_workspace/
+   ├── config/   (700 - owner only)
+   ├── docs/     (755 - owner rwx, others rx)
+   ├── logs/     (755 - owner rwx, others rx)
+   └── src/      (750 - owner rwx, group rx)
+
+2. PERMISSIONS BEFORE AND AFTER
+   Before (default): all directories had 775 (rwxrwxr-x)
+   After chmod:
+   - src: 750 (rwxr-x---) - group can read/execute, others blocked
+   - config: 700 (rwx------) - only owner can access
+   - docs: 755 (rwxr-xr-x) - world-readable
+   - logs: 755 (rwxr-xr-x) - world-readable
+
+   Explanation: Different permission levels based on sensitivity. Config files 
+   (credentials) need strict protection. Source code is shared with the team.
+   Docs and logs are readable by everyone.
+
+3. OWNERSHIP DETAILS
+   Command: stat -c "%U:%G %a %n" /tmp/project_workspace/*
+   Output: All owned by foaly:foaly with permissions as listed above.
+   
+4. UMASK VALUE
+   Command: umask
+   Output: 0002
+   Explanation: Umask 0002 means new files get 664 (rw-rw-r--) and directories get 
+   775 (rwxrwxr-x). The leading 0 is for special bits.
+
+   Command: umask 027
+   Created file test_umask.txt → permissions: 640 (rw-r-----)
+   Explanation: With umask 027, the group loses write and others lose all access.
+
+5. HOW PERMISSIONS PROTECT PROJECT DATA
+   - 700 on config ensures configuration files with secrets are only accessible by owner
+   - 750 on src allows team collaboration while blocking unauthorized access
+   - Proper umask settings prevent accidentally creating world-writable files

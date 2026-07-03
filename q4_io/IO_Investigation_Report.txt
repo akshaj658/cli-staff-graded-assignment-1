@@ -1,0 +1,52 @@
+=== FILE ACCESS AND I/O INVESTIGATION REPORT ===
+
+1. OPEN FILES IDENTIFIED
+   Command: lsof -u foaly (first 20 entries)
+   Explanation: 'lsof' lists open files. Shows systemd, shell processes, and their 
+   file descriptors. Each process has stdin (0), stdout (1), stderr (2) open.
+
+   Command: ls -la /proc/self/fd/
+   Output: 
+   0 -> /dev/null (stdin redirected from null)
+   1 -> pipe (stdout piped to parent process)
+   2 -> pipe (stderr piped to parent process)
+   3 -> /proc/self/fd (directory listing handle)
+
+2. FILE DESCRIPTOR OBSERVATIONS
+   Standard file descriptors:
+   - 0 (stdin): /dev/null - reads return EOF immediately
+   - 1 (stdout): pipe - output goes to parent process
+   - 2 (stderr): pipe - error output goes to parent process
+   - 255: points to the executing script file
+
+3. OUTPUT AND ERROR REDIRECTION
+   Command: echo "text" > file.txt
+   Explanation: '>' redirects stdout to a file, overwriting existing content.
+   
+   Command: ls /nonexistent 2> error_log.txt
+   Explanation: '2>' redirects stderr (fd 2) to a file. Useful for capturing 
+   error messages separately from normal output.
+   
+   Redirect operators:
+   - >  : redirect stdout (overwrite)
+   - >> : redirect stdout (append)
+   - 2> : redirect stderr
+   - &> : redirect both stdout and stderr
+
+4. RESOURCE LIMITS
+   Command: ulimit -a
+   Key limits observed:
+   - Open files: 1024 (max open file descriptors per process)
+   - Max user processes: 3547
+   - Stack size: 8192 KB
+   - Virtual memory: unlimited
+   
+   Explanation: 'ulimit' shows kernel-imposed resource limits. The open files 
+   limit (1024) is important for servers handling many concurrent connections.
+
+5. HOW LINUX MANAGES FILE I/O
+   - Linux uses a Virtual File System (VFS) layer to abstract I/O operations
+   - Each process has a file descriptor table mapping integer fds to open files
+   - The kernel maintains a system-wide open file table and inode table
+   - I/O is buffered through the page cache for performance
+   - iostat shows disk I/O statistics: 0.77% iowait, reads dominate writes

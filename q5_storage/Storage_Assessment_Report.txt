@@ -1,0 +1,45 @@
+=== STORAGE HEALTH ASSESSMENT REPORT ===
+
+1. AVAILABLE STORAGE DEVICES
+   Command: lsblk
+   Physical disk: sda (64GB)
+   ├── sda1  (63.9G) - root filesystem (/)
+   ├── sda14 (4M)    - BIOS boot partition
+   └── sda15 (106M)  - EFI boot partition (/boot/efi)
+   Loop devices: 10 snap packages mounted via loopback
+
+2. MOUNTED FILE SYSTEMS
+   Command: df -h
+   /dev/root: 62G total, 13G used (20%), 50G available
+   tmpfs: multiple instances for /dev/shm, /run, /run/lock
+   /dev/sda15: 105M (EFI partition, 6% used)
+
+   Command: mount
+   Root filesystem: ext4 with relatime, discard (SSD optimization)
+   Virtual filesystems: proc, sysfs, devpts, cgroup2, securityfs
+
+3. DISK USAGE STATISTICS
+   Command: du -sh /* (sorted by size)
+   Explanation: Shows disk usage per top-level directory. The system uses 13GB 
+   of 62GB available, indicating healthy storage headroom.
+
+4. INODE UTILIZATION
+   Command: df -i
+   Filesystem      Inodes  IUsed IFree IUse%
+   /dev/root       4.1M    139K  4.0M    4%
+   Explanation: Only 4% of inodes used. Inode exhaustion is not a concern on 
+   this system. Each file/directory consumes one inode.
+
+5. STORAGE HEALTH OBSERVATIONS
+   - No critical storage errors found in dmesg
+   - SSD-backed storage (discard mount option = TRIM enabled)
+   - 80% free space available - well within healthy range
+   - I/O wait is low (0.77%) indicating minimal storage bottleneck
+
+6. RECOMMENDATIONS
+   - Current usage (20%) is healthy; monitor if it exceeds 80%
+   - Enable regular TRIM for SSD longevity (already configured via mount options)
+   - Consider log rotation if /var/log grows significantly
+   - Set up monitoring alerts for disk usage > 85%
+   - The 4MB BIOS partition (sda14) is minimal - no action needed
+   - Evaluate snapshot cleanup if loop device count grows

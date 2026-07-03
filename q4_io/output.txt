@@ -1,0 +1,83 @@
+=== OPEN FILES (lsof) ===
+COMMAND     PID  USER   FD      TYPE             DEVICE  SIZE/OFF       NODE NAME
+systemd   12912 foaly  cwd       DIR                8,1      4096          2 /
+systemd   12912 foaly  rtd       DIR                8,1      4096          2 /
+systemd   12912 foaly  txt       REG                8,1   1849992       3353 /usr/lib/systemd/systemd
+systemd   12912 foaly  mem       REG                8,1    613064       4804 /usr/lib/x86_64-linux-gnu/libpcre2-8.so.0.10.4
+systemd   12912 foaly  mem       REG                8,1    841808       4800 /usr/lib/x86_64-linux-gnu/libzstd.so.1.4.8
+systemd   12912 foaly  mem       REG                8,1   4455728       4765 /usr/lib/x86_64-linux-gnu/libcrypto.so.3
+systemd   12912 foaly  mem       REG                8,1   1296312       3625 /usr/lib/x86_64-linux-gnu/libgcrypt.so.20.3.4
+systemd   12912 foaly  mem       REG                8,1   2220400       5026 /usr/lib/x86_64-linux-gnu/libc.so.6
+systemd   12912 foaly  mem       REG                8,1    149760       3642 /usr/lib/x86_64-linux-gnu/libgpg-error.so.0.32.1
+systemd   12912 foaly  mem       REG                8,1     27072       3629 /usr/lib/x86_64-linux-gnu/libcap-ng.so.0.0.0
+systemd   12912 foaly  mem       REG                8,1    170456       3627 /usr/lib/x86_64-linux-gnu/liblzma.so.5.2.5
+systemd   12912 foaly  mem       REG                8,1    125152       3927 /usr/lib/x86_64-linux-gnu/liblz4.so.1.9.3
+systemd   12912 foaly  mem       REG                8,1     35440       4774 /usr/lib/x86_64-linux-gnu/libip4tc.so.2.0.0
+systemd   12912 foaly  mem       REG                8,1    198664       3633 /usr/lib/x86_64-linux-gnu/libcrypt.so.1.1.0
+systemd   12912 foaly  mem       REG                8,1     39024       4741 /usr/lib/x86_64-linux-gnu/libcap.so.2.44
+systemd   12912 foaly  mem       REG                8,1    220208       4773 /usr/lib/x86_64-linux-gnu/libblkid.so.1.1.0
+systemd   12912 foaly  mem       REG                8,1     80768       4759 /usr/lib/x86_64-linux-gnu/libapparmor.so.1.8.2
+systemd   12912 foaly  mem       REG                8,1    108760       4794 /usr/lib/x86_64-linux-gnu/libkmod.so.2.3.7
+systemd   12912 foaly  mem       REG                8,1    133200       3651 /usr/lib/x86_64-linux-gnu/libaudit.so.1.0.0
+total 0
+dr-x------ 2 foaly foaly  4 Jun 23 14:28 .
+dr-xr-xr-x 9 foaly foaly  0 Jun 23 14:28 ..
+lrwx------ 1 foaly foaly 64 Jun 23 14:28 0 -> /dev/null
+l-wx------ 1 foaly foaly 64 Jun 23 14:28 1 -> pipe:[385910]
+l-wx------ 1 foaly foaly 64 Jun 23 14:28 2 -> pipe:[385910]
+lr-x------ 1 foaly foaly 64 Jun 23 14:28 3 -> /proc/44260/fd
+=== FILE DESCRIPTORS ===
+Standard file descriptors: 0(stdin) 1(stdout) 2(stderr)
+total 0
+dr-x------ 2 foaly foaly  4 Jun 23 14:28 .
+dr-xr-xr-x 9 foaly foaly  0 Jun 23 14:28 ..
+lrwx------ 1 foaly foaly 64 Jun 23 14:28 0 -> /dev/null
+l-wx------ 1 foaly foaly 64 Jun 23 14:28 1 -> pipe:[385910]
+l-wx------ 1 foaly foaly 64 Jun 23 14:28 2 -> pipe:[385910]
+lr-x------ 1 foaly foaly 64 Jun 23 14:28 255 -> /tmp/cli-lab/q4_io/commands.sh
+=== OUTPUT REDIRECTION ===
+This goes to stdout
+This goes to stderr
+=== Redirecting stdout to file ===
+Redirected output
+=== ERROR REDIRECTION ===
+ls: cannot access '/nonexistent_file': No such file or directory
+=== RESOURCE LIMITS ===
+real-time non-blocking time  (microseconds, -R) unlimited
+core file size              (blocks, -c) 0
+data seg size               (kbytes, -d) unlimited
+scheduling priority                 (-e) 0
+file size                   (blocks, -f) unlimited
+pending signals                     (-i) 3547
+max locked memory           (kbytes, -l) 114456
+max memory size             (kbytes, -m) unlimited
+open files                          (-n) 1024
+pipe size                (512 bytes, -p) 8
+POSIX message queues         (bytes, -q) 819200
+real-time priority                  (-r) 0
+stack size                  (kbytes, -s) 8192
+cpu time                   (seconds, -t) unlimited
+max user processes                  (-u) 3547
+virtual memory              (kbytes, -v) unlimited
+file locks                          (-x) unlimited
+=== I/O STATISTICS ===
+Linux 6.8.0-1059-azure (Artemis-Operations) 	06/23/26 	_x86_64_	(2 CPU)
+
+avg-cpu:  %user   %nice %system %iowait  %steal   %idle
+           0.67    0.01    0.28    0.77    0.00   98.27
+
+Device             tps    kB_read/s    kB_wrtn/s    kB_dscd/s    kB_read    kB_wrtn    kB_dscd
+loop0             0.00         0.03         0.00         0.00       2945          0          0
+loop1             0.00         0.03         0.00         0.00       2324          0          0
+loop10            0.00         0.01         0.00         0.00       1102          0          0
+loop2             0.00         0.01         0.00         0.00        862          0          0
+loop3             0.01         0.07         0.00         0.00       6019          0          0
+loop4             0.00         0.00         0.00         0.00         21          0          0
+loop5             0.01         0.13         0.00         0.00      11038          0          0
+loop6             0.00         0.02         0.00         0.00       1659          0          0
+loop7             0.00         0.02         0.00         0.00       1451          0          0
+   7       0 loop0 303 0 5890 180 0 0 0 0 0 142 180 0 0 0 0 0 0
+   7       1 loop1 122 0 4648 47 0 0 0 0 0 30 47 0 0 0 0 0 0
+   7       2 loop2 106 0 1724 27 0 0 0 0 0 28 27 0 0 0 0 0 0
+   7       3 loop3 437 0 12038 71 0 0 0 0 0 62 71 0 0 0 0 0 0
+   7       4 loop4 15 0 42 0 0 0 0 0 0 0 0 0 0 0 0 0 0

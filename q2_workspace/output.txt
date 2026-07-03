@@ -1,0 +1,46 @@
+=== CURRENT UMASK ===
+0002
+=== CREATING WORKSPACE STRUCTURE ===
+/tmp/project_workspace/:
+total 24
+drwxrwxr-x  6 foaly foaly 4096 Jun 23 14:28 .
+drwxrwxrwt 19 root  root  4096 Jun 23 14:28 ..
+drwxrwxr-x  2 foaly foaly 4096 Jun 23 14:28 config
+drwxrwxr-x  2 foaly foaly 4096 Jun 23 14:28 docs
+drwxrwxr-x  2 foaly foaly 4096 Jun 23 14:28 logs
+drwxrwxr-x  2 foaly foaly 4096 Jun 23 14:28 src
+
+/tmp/project_workspace/config:
+total 8
+drwxrwxr-x 2 foaly foaly 4096 Jun 23 14:28 .
+drwxrwxr-x 6 foaly foaly 4096 Jun 23 14:28 ..
+
+/tmp/project_workspace/docs:
+total 8
+drwxrwxr-x 2 foaly foaly 4096 Jun 23 14:28 .
+drwxrwxr-x 6 foaly foaly 4096 Jun 23 14:28 ..
+
+/tmp/project_workspace/logs:
+total 8
+drwxrwxr-x 2 foaly foaly 4096 Jun 23 14:28 .
+drwxrwxr-x 6 foaly foaly 4096 Jun 23 14:28 ..
+
+/tmp/project_workspace/src:
+total 8
+drwxrwxr-x 2 foaly foaly 4096 Jun 23 14:28 .
+drwxrwxr-x 6 foaly foaly 4096 Jun 23 14:28 ..
+=== SETTING PERMISSIONS ===
+total 24
+drwxrwxr-x  6 foaly foaly 4096 Jun 23 14:28 .
+drwxrwxrwt 19 root  root  4096 Jun 23 14:28 ..
+drwx------  2 foaly foaly 4096 Jun 23 14:28 config
+drwxr-xr-x  2 foaly foaly 4096 Jun 23 14:28 docs
+drwxr-xr-x  2 foaly foaly 4096 Jun 23 14:28 logs
+drwxr-x---  2 foaly foaly 4096 Jun 23 14:28 src
+=== OWNERSHIP ===
+foaly:foaly 700 /tmp/project_workspace/config
+foaly:foaly 755 /tmp/project_workspace/docs
+foaly:foaly 755 /tmp/project_workspace/logs
+foaly:foaly 750 /tmp/project_workspace/src
+=== UMASK DEMONSTRATION ===
+-rw-r----- 1 foaly foaly 0 Jun 23 14:28 /tmp/project_workspace/test_umask.txt

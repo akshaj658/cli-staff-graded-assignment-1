@@ -1,0 +1,37 @@
+=== CREATING ORIGINAL FILE ===
+This is the original file content for link analysis
+=== INODE OF ORIGINAL ===
+77935 -rw-rw-r-- 1 foaly foaly 52 Jun 23 14:28 original_file.txt
+=== CREATING HARD LINK ===
+77935 -rw-rw-r-- 2 foaly foaly 52 Jun 23 14:28 hard_link.txt
+77935 -rw-rw-r-- 2 foaly foaly 52 Jun 23 14:28 original_file.txt
+=== CREATING SYMBOLIC LINK ===
+77935 -rw-rw-r-- 2 foaly foaly 52 Jun 23 14:28 hard_link.txt
+77935 -rw-rw-r-- 2 foaly foaly 52 Jun 23 14:28 original_file.txt
+77936 lrwxrwxrwx 1 foaly foaly 17 Jun 23 14:28 sym_link.txt -> original_file.txt
+=== CONTENT AFTER ORIGINAL DELETION ===
+--- Hard link still works:
+This is the original file content for link analysis
+--- Symlink is broken:
+cat: sym_link.txt: No such file or directory
+Broken symlink - as expected
+=== METADATA WITH STAT ===
+  File: hard_link.txt
+  Size: 52        	Blocks: 8          IO Block: 4096   regular file
+Device: 801h/2049d	Inode: 77935       Links: 1
+Access: (0664/-rw-rw-r--)  Uid: ( 1000/   foaly)   Gid: ( 1000/   foaly)
+Access: 2026-06-23 14:28:31.150400435 +0000
+Modify: 2026-06-23 14:28:31.137400245 +0000
+Change: 2026-06-23 14:28:31.149400421 +0000
+ Birth: 2026-06-23 14:28:31.136400230 +0000
+  File: sym_link.txt -> original_file.txt
+  Size: 17        	Blocks: 0          IO Block: 4096   symbolic link
+Device: 801h/2049d	Inode: 77936       Links: 1
+Access: (0777/lrwxrwxrwx)  Uid: ( 1000/   foaly)   Gid: ( 1000/   foaly)
+Access: 2026-06-23 14:28:31.145400362 +0000
+Modify: 2026-06-23 14:28:31.143400333 +0000
+Change: 2026-06-23 14:28:31.143400333 +0000
+ Birth: 2026-06-23 14:28:31.143400333 +0000
+=== RESTORING FROM HARD LINK ===
+77935 -rw-rw-r-- 1 foaly foaly 52 Jun 23 14:28 hard_link.txt
+77939 -rw-rw-r-- 1 foaly foaly 52 Jun 23 14:28 original_restored.txt
